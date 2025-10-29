@@ -1,0 +1,159 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Contador de Quedas de Internet (Salvo)</title>
+    
+    <style>
+        /* ==================================== */
+        /* Estilos CSS Integrados (Design Moderno, Responsivo e Centralizado) */
+        /* ==================================== */
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background-color: #007bff; /* Fundo AZUL */
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+            margin: 0;
+            padding: 20px;
+            box-sizing: border-box;
+        }
+
+        .container {
+            text-align: center;
+            max-width: 400px;
+            width: 100%;
+        }
+
+        .logo {
+            width: 100px; /* Tamanho da imagem */
+            height: auto;
+            margin-bottom: 20px;
+            /* Sombra e Borda Suave para a Logo */
+            box-shadow: 0 4px 10px rgba(0, 0, 0, 0.1);
+            border-radius: 10px;
+        }
+
+        /* Card Principal do Contador (Branco) */
+        .contador-card {
+            background-color: #ffffff; /* Branco */
+            padding: 30px;
+            border-radius: 15px;
+            /* Sombra moderna */
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.15); 
+            transition: transform 0.3s ease-in-out; /* Animação suave */
+        }
+
+        .contador-card:hover {
+            transform: translateY(-5px); /* Efeito de leve flutuação */
+        }
+
+        h1 {
+            color: #007bff; /* Azul (mantido para o título dentro do card branco) */
+            margin-top: 0;
+            font-size: 1.5em;
+        }
+
+        /* Exibição do Número (Amarelo) */
+        .numero-exibicao {
+            font-size: 4em;
+            font-weight: bold;
+            color: #ffc107; /* Amarelo */
+            margin: 20px 0;
+            transition: transform 0.1s ease; /* Transição para efeito de pulso */
+        }
+
+        /* Botão Moderno (Azul e Branco) */
+        .botao-moderno {
+            background-color: #007bff; /* Azul */
+            color: #ffffff; /* Branco */
+            border: none;
+            padding: 12px 25px;
+            font-size: 1.1em;
+            font-weight: 600;
+            border-radius: 50px; /* Borda arredondada */
+            cursor: pointer;
+            transition: background-color 0.3s ease, transform 0.1s ease, box-shadow 0.3s ease;
+            box-shadow: 0 4px 15px rgba(0, 123, 255, 0.4); /* Sombra no botão */
+            width: 100%;
+            max-width: 250px;
+        }
+
+        .botao-moderno:hover {
+            background-color: #0056b3; /* Azul mais escuro no hover */
+            box-shadow: 0 6px 20px rgba(0, 123, 255, 0.6);
+        }
+
+        .botao-moderno:active {
+            transform: scale(0.98); /* Efeito de clique (pressionar) */
+        }
+
+        /* Estilo para Responsividade */
+        @media (max-width: 600px) {
+            .contador-card {
+                padding: 20px;
+            }
+            .numero-exibicao {
+                font-size: 3em;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <img src="logo.png" alt="Logo da Aplicação" class="logo">
+
+        <div class="contador-card">
+            <h1>Vezes que a internet caiu</h1>
+            
+            <div id="display-contador" class="numero-exibicao">0</div>
+            
+            <button id="btn-adicionar" class="botao-moderno">
+                Internet caiu!
+            </button>
+        </div>
+    </div>
+
+    <script>
+        // ====================================
+        // JavaScript Integrado (Com Cache/Local Storage)
+        // ====================================
+        
+        // Chave usada para armazenar o valor no Local Storage
+        const STORAGE_KEY = 'internetCaiuContador';
+        
+        // Elementos do DOM
+        const display = document.getElementById('display-contador');
+        const botao = document.getElementById('btn-adicionar');
+
+        // 1. Carregar o valor salvo ou iniciar em 0
+        let contador = parseInt(localStorage.getItem(STORAGE_KEY)) || 0;
+        
+        // Atualiza a exibição com o valor carregado
+        display.textContent = contador;
+
+
+        // Função para atualizar o contador e salvar no Local Storage
+        function adicionarUm() {
+            contador += 1;
+            
+            // 2. Salvar o novo valor no Local Storage
+            localStorage.setItem(STORAGE_KEY, contador);
+            
+            // Atualizar a exibição
+            display.textContent = contador;
+
+            // Animação suave: Efeito de pulso rápido no número ao adicionar
+            display.style.transform = 'scale(1.1)';
+            setTimeout(() => {
+                display.style.transform = 'scale(1)';
+            }, 100);
+        }
+
+        // Adiciona o evento de clique ao botão
+        botao.addEventListener('click', adicionarUm);
+    </script>
+</body>
+</html>
